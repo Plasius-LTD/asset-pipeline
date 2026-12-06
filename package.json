@@ -118,8 +118,8 @@
     "postcss": "8.5.23"
   },
   "dependencies": {
-    "@plasius/asset-contracts": "^0.8.4",
-    "@plasius/asset-processing": "^0.3.2",
-    "@plasius/gpu-shader": "^0.1.12"
+    "@plasius/asset-contracts": "^0.8.5",
+    "@plasius/asset-processing": "^0.3.3",
+    "@plasius/gpu-shader": "^0.1.15"
   }
 }

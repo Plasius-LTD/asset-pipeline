@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-06). Refresh published Plasius package baselines after upstream releases.
+
 - **Added**
   - (placeholder)
 
