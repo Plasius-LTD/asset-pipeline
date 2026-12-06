@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.7] - 2026-12-06
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-06). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -267,3 +281,4 @@
 [0.3.4]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.4
 [0.3.5]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.5
 [0.3.6]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.6
+[0.3.7]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.7
