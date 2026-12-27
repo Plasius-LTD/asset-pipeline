@@ -9,6 +9,20 @@
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.9] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Validate pipeline identifiers, adapters, state paths, approval policy and
     transition reasons at runtime using the shared asset vocabulary. Preserve
     processing-only retry milestones without allowing promotion shortcuts (#2).
@@ -301,3 +315,4 @@
 [0.3.6]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.6
 [0.3.7]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.7
 [0.3.8]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.8
+[0.3.9]: https://github.com/Plasius-LTD/asset-pipeline/releases/tag/v0.3.9
