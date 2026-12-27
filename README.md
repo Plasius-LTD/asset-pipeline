@@ -20,6 +20,42 @@ npm install @plasius/asset-pipeline
 
 This package is part of the unified AI asset pipeline package family. It is scaffolded from the standard `@plasius/*` package template and owns the asset pipeline boundary described in the Plasius asset pipeline design.
 
+## Pipeline plans and transitions
+
+`createAssetPipelinePlan` requires nonblank string `assetId` and `jobId` values
+and an adapter recognized by `@plasius/asset-contracts`. It returns a frozen
+copy with its own frozen state list. Omitting `requiredStates` selects the
+full path from `requested` to `promoted`. Approval defaults to `true`.
+
+Custom paths must contain at least one known state without duplicates. Each
+adjacent pair must pass `canTransitionAssetJob`. Failure, rejection and rollback
+can only end a path. Any path containing `promoting` or `promoted` must include
+`awaiting-approval` → `approved` before promotion. The host must still verify
+actual approval before executing the plan.
+
+The explicit `processor-retry` adapter on a path ending at `processed` is the
+only policy that permits `promotionRequiresApproval: false`. It cannot authorize
+promotion. The existing two-item retry list below represents milestones.
+The processor still follows every intermediate transition.
+
+```ts
+import { createAssetPipelinePlan } from "@plasius/asset-pipeline";
+
+const retry = createAssetPipelinePlan({
+  assetId: "asset-1",
+  jobId: "job-2",
+  sourceAdapter: "processor-retry",
+  requiredStates: ["requested", "processed"],
+  promotionRequiresApproval: false,
+});
+```
+
+`canTransitionAssetJob` returns false for unknown states and illegal edges.
+`assertPipelineTransition` also requires a nonblank string reason and returns
+a frozen copy. Invalid plans and assertions throw a `TypeError` with a fixed
+field or transition message that omits caller values. These checks also apply
+to plain JavaScript callers.
+
 ## Feature Flags and Style Capability
 
 - `asset.pipeline.unified-ai-assets.enabled`

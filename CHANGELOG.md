@@ -9,7 +9,9 @@
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Validate pipeline identifiers, adapters, state paths, approval policy and
+    transition reasons at runtime using the shared asset vocabulary. Preserve
+    processing-only retry milestones without allowing promotion shortcuts (#2).
 
 - **Security**
   - (placeholder)

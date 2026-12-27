@@ -32,6 +32,21 @@ Keep state transition policy and pipeline orchestration contracts separate from 
 
 ---
 
+## Runtime validation and rollout (#2)
+
+`@plasius/asset-contracts` supplies the shared flag, adapter type and guard,
+and frozen job states. This package defines legal edges and verifies each plan
+before returning it. A processing-only retry can explicitly omit approval and
+keep its two milestones, but it cannot introduce a new edge or authorize
+promotion. The host remains responsible for approval evidence and permissions.
+See the [public contract](../../README.md#pipeline-plans-and-transitions).
+
+The backend evaluates `asset.pipeline.unified-ai-assets.enabled` before
+adopting the unified pipeline. Enable it to use validated plans. Disable it
+to stop new unified work and verify that the backend leaves existing immutable
+records and asset bytes untouched. Validation applies whenever these helpers
+are called. This change introduces no new capability or flag.
+
 ## Alternatives Considered
 
 - Keep this responsibility inside plasius-ltd-site only: rejected because the contracts need to be reusable across backend, CI, MCP, and runtime consumers.
